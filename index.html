@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the palm house</title>
+
+  <style>
+    
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f5ed;
+  color: #183c32;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background-color: #183c32;
+  color: white;
+
+  position: sticky;
+top: 0;
+z-index: 1000;
+}
+
+header h2 {
+  letter-spacing: 3px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+}
+
+
+.hero {
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+
+  background-image:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 52px;
+  max-width: 700px;
+}
+
+.menu {
+  padding: 70px 7%;
+  text-align: center;
+}
+
+.menu h2 {
+  font-size: 36px;
+}
+
+.menu-intro {
+  color: #777;
+  margin-bottom: 40px;
+}
+
+.menu-items {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dish {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.dish h3 {
+  color: #183c32;
+}
+
+.dish strong {
+  color: #b18b3e;
+}
+
+.dish img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.reservation {
+  background: #183c32;
+  color: white;
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.reservation h2 {
+  font-size: 36px;
+}
+
+.reservation form {
+  max-width: 450px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.reservation input,
+.reservation select {
+  padding: 15px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.reservation button {
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+nav a {
+  margin: 0;
+  font-size: 13px;
+  padding: 8px;
+}
+
+
+  .hero {
+    min-height: 400px;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .menu h2,
+  .reservation h2 {
+    font-size: 28px;
+  }
+
+  .dish {
+    max-width: 100%;
+  }
+
+}
+
+.footer {
+  background: #102b24;
+  color: white;
+  text-align: center;
+  padding: 45px 20px 20px;
+}
+
+.footer h2 {
+  letter-spacing: 3px;
+}
+
+.footer-contact {
+  margin: 25px 0;
+  color: #e0d9c8;
+}
+
+.copyright {
+  border-top: 1px solid #496057;
+  padding-top: 20px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.story {
+  padding: 90px 10%;
+  background: #eee9dc;
+  text-align: center;
+}
+
+.story-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.story-label {
+  color: #b18b3e;
+  letter-spacing: 4px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.story h2 {
+  font-size: 38px;
+  color: #183c32;
+  margin-bottom: 25px;
+}
+
+.story-content p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #555;
+}
+
+.whatsapp-button {
+  display: inline-block;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  margin: 25px auto;
+  transition: 0.3s;
+}
+
+.whatsapp-button:hover {
+  background: #1da851;
+  transform: translateY(-3px);
+}
+
+.gallery {
+  padding: 70px 7%;
+  text-align: center;
+  background: #f8f5ed;
+}
+
+.gallery h2 {
+  font-size: 36px;
+  color: #183c32;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#backToTop {
+  display: block;
+  margin: 20px auto;
+  background: #183c32;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 25px;
+}
+
+.reviews {
+  padding: 80px 7%;
+  text-align: center;
+  background: #eee9dc;
+}
+
+.reviews h2 {
+  font-size: 36px;
+  color: #183c32;
+}
+
+.reviews-intro {
+  color: #777;
+  margin-bottom: 40px;
+}
+
+.review-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.review-card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.review-card h3 {
+  color: #c5a45d;
+  letter-spacing: 3px;
+}
+
+.review-card p {
+  line-height: 1.7;
+  color: #555;
+}
+
+.opening-hours {
+  margin: 30px auto;
+  color: #e0d9c8;
+}
+
+.opening-hours h3 {
+  color: #c5a45d;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.opening-hours p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.story-image {
+  width: 100%;
+  max-width: 650px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 35px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.dish {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dish:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.dish img {
+  transition: transform 0.4s ease;
+}
+
+.dish:hover img {
+  transform: scale(1.04);
+}
+nav a {
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #c5a45d;
+}
+form button {
+  background-color: #183c32;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #c5a45d;
+}
+form input,
+form select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: #c5a45d;
+}
+#contact {
+  padding: 70px 20px;
+  background-color: #f1ede3;
+}
+
+#contact h2 {
+  color: #183c32;
+  margin-bottom: 25px;
+}
+
+#contact form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: #c5a45d;
+  box-shadow: 0 0 5px rgba(197, 164, 93, 0.4);
+}
+.dish h3 {
+  color: #183c32;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.dish p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.dish h4 {
+  color: #c5a45d;
+  font-size: 20px;
+  margin-top: 15px;
+}
+.dish {
+  border: 1px solid #e5dfd2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dish:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+#gallery img {
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+#gallery img:hover {
+  transform: scale(1.04);
+}
+  </style>
+
+  
+</head>
+<body>
+  
+<header>
+  <h2>THE PALM HOUSE</h2>
+
+  
+<nav>
+  <a href="#home">Home</a>
+  <a href="#story">Our Story</a>
+  <a href="#menu">Menu</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<main>
+  
+
+  <section class="hero" id="home">
+    <h1>Experience Coastal Dining</h1>
+
+    <p>Fresh flavours. Beautiful moments. Ocean inspiration.</p>
+
+    <button onclick="showMenu()">Explore Our Menu</button>
+  
+</section>
+
+<section class="story" id="story">
+
+  <div class="story-content">
+
+<img
+  class="story-image"
+  src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1000"
+  alt="Beautiful restaurant dining experience"
+>
+
+    <p class="story-label">OUR STORY</p>
+
+    <h2>A Taste of the Kenyan Coast</h2>
+
+    <p>
+      At The Palm House, we celebrate the beauty
+      of coastal dining. Our passion for fresh
+      seafood, traditional Swahili flavours and
+      warm hospitality creates unforgettable
+      dining experiences.
+    </p>
+
+    <p>
+      Every dish tells a story. Every visit
+      creates a memory.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="menu" id="menu">
+  <h2>Our Signature Dishes</h2>
+  <p class="menu-intro">A taste of the beautiful Kenyan coast.</p>
+
+  <div class="menu-items">
+
+    
+<div class="dish">
+  <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600" alt="Seafood prawns">
+  <h3>Swahili Coconut Prawns</h3>
+  <p>Fresh prawns cooked in a rich coconut sauce.</p>
+  <strong>KSh 1,800</strong>
+</div>
+
+<div class="dish">
+  <img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=600" alt="Grilled seafood">
+  <h3>Grilled Lobster</h3>
+  <p>Fresh seafood served with signature herbs.</p>
+  <strong>KSh 2,500</strong>
+</div>
+
+<div class="dish">
+  <img src="https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=600" alt="Fish dish">
+  <h3>Coastal Fish Curry</h3>
+  <p>Traditional coastal spices with fresh seafood.</p>
+  <strong>KSh 1,500</strong>
+</div>
+</section>
+<section class="reservation" id="contact">
+  <h2>Reserve Your Table</h2>
+  <p>Make your next dining experience unforgettable.</p>
+
+  <form>
+    <input type="text" placeholder="Your Name" required>
+
+    <input type="email" placeholder="Your Email" required>
+
+    <input type="date" required>
+
+    <select required>
+      <option value="">Number of Guests</option>
+      <option>1 Guest</option>
+      <option>2 Guests</option>
+      <option>3 Guests</option>
+      <option>4 Guests</option>
+      <option>5+ Guests</option>
+    </select>
+
+    <button type="submit">Request Reservation</button>
+  </form>
+</section>
+
+<a
+  href="https://wa.me/254700000000?text=Hello%20The%20Palm%20House%2C%20I%20would%20like%20to%20make%20a%20reservation."
+  class="whatsapp-button"
+  target="_blank"
+>
+  Chat With Us on WhatsApp
+</a>
+
+<section class="gallery">
+  <h2>Moments at The Palm House</h2>
+  <p>A little taste of our coastal experience.</p>
+
+  <div class="gallery-grid">
+
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700" alt="Restaurant interior">
+
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700" alt="Restaurant dining">
+
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Delicious food">
+
+  </div>
+</section>
+
+<section class="reviews">
+  <h2>What Our Guests Say</h2>
+  <p class="reviews-intro">Good food. Beautiful memories.</p>
+
+  <div class="review-container">
+
+    <div class="review-card">
+      <h3>★★★★★</h3>
+      <p>"Amazing seafood and beautiful atmosphere. Definitely coming back!"</p>
+      <strong>— Sarah M.</strong>
+    </div>
+
+    <div class="review-card">
+      <h3>★★★★★</h3>
+      <p>"One of the best coastal dining experiences in Mombasa."</p>
+      <strong>— James K.</strong>
+    </div>
+
+    <div class="review-card">
+      <h3>★★★★★</h3>
+      <p>"Excellent service, delicious food and a lovely experience."</p>
+      <strong>— Amina H.</strong>
+    </div>
+
+  
+  </div>
+</section>
+
+<button id="backToTop" onclick="goToTop()">
+  ↑ Back to Top
+</button>
+</main>
+
+<footer class="footer">
+  <h2>THE PALM HOUSE</h2>
+
+  <p>Coastal dining, unforgettable memories.</p>
+
+<div class="opening-hours">
+  <h3>Opening Hours</h3>
+
+  <p>Monday – Friday: 10:00 AM – 10:00 PM</p>
+  <p>Saturday: 10:00 AM – 11:00 PM</p>
+  <p>Sunday: 12:00 PM – 10:00 PM</p>
+</div>
+
+  <div class="footer-contact">
+    <p>📍 Nyali, Mombasa, Kenya</p>
+    <p>📞 +254 700 000 000</p>
+    <p>✉️ info@thepalmhouse.com</p>
+  </div>
+
+  <p class="copyright">
+    © 2026 The Palm House. All rights reserved.
+  </p>
+
+
+</footer>
+
+
+  <script>
+    
+function showMenu() {
+  document.getElementById("menu").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function goToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+const reservationForm = document.querySelector(".reservation form");
+
+reservationForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = reservationForm.querySelector('input[type="text"]').value;
+  const email = reservationForm.querySelector('input[type="email"]').value;
+  const date = reservationForm.querySelector('input[type="date"]').value;
+  const guests = reservationForm.querySelector("select").value;
+
+  const message = 
+    "Hello The Palm House! I would like to make a reservation.\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Date: " + date + "\n" +
+    "Guests: " + guests;
+
+  const whatsappURL =
+    "https://wa.me/254700000000?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
+
+const reservationDate = document.querySelector(
+  '.reservation input[type="date"]'
+);
+
+const today = new Date();
+
+today.setMinutes(
+  today.getMinutes() - today.getTimezoneOffset()
+);
+
+reservationDate.min = today.toISOString().split("T")[0];
+
+  </script>
+</body>
+</html>
